@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BikeForge — Bike Builder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark">BF</div><div><strong>BikeForge</strong><span>Build it. Check it. See it.</span></div></div>
+    <nav>
+      <button class="nav-btn active" data-view="garage">Garage</button>
+      <button class="nav-btn" data-view="parts">Parts</button>
+    </nav>
+    <div class="top-actions"><button id="resetBtn" class="ghost">Reset build</button><button id="saveBtn" class="primary">Save build</button></div>
+  </header>
+
+  <main>
+    <section id="garageView" class="view active">
+      <div class="hero">
+        <div><p class="eyebrow">REAL-WORLD BIKE BUILDER</p><h1>Pick a bike.<br><em>Build it your way.</em></h1><p class="hero-copy">Start from a real stock build, then swap compatible components. BikeForge checks standards like wheel size, axle spacing, drivetrain speed, seatpost diameter, and more.</p></div>
+        <div class="hero-stats"><div><strong id="bikeCount">0</strong><span>bikes in catalog</span></div><div><strong id="partCount">0</strong><span>parts to swap</span></div><div><strong>3D</strong><span>live build view</span></div></div>
+      </div>
+
+      <div class="section-head"><div><p class="eyebrow">1 / CHOOSE A BIKE</p><h2>Bike catalog</h2></div><div class="search-wrap"><span>⌕</span><input id="bikeSearch" placeholder="Search bikes, brands, styles…" /></div></div>
+      <div id="bikeGrid" class="bike-grid"></div>
+
+      <section id="builder" class="builder hidden">
+        <div class="builder-head"><div><p class="eyebrow">2 / BUILD</p><h2 id="builderTitle">Your bike</h2><p id="builderSubtitle" class="muted"></p></div><div class="build-price"><span>Build total</span><strong id="buildTotal">$0</strong></div></div>
+        <div class="builder-layout">
+          <div class="viewer-card">
+            <div class="viewer-toolbar"><span id="modelBadge">3D LIVE MODEL</span><button id="explodeBtn" class="ghost small">Explode parts</button></div>
+            <div id="viewer"></div>
+            <div class="viewer-hint">Drag to orbit · scroll to zoom · click “Explode parts” to separate the components</div>
+          </div>
+          <div class="parts-panel">
+            <div class="compat-box"><div><span class="status-dot"></span><strong id="compatHeadline">Checking compatibility…</strong></div><p id="compatText">Your current build is checked against the bike's standards.</p></div>
+            <div class="part-toolbar"><div class="tabs" id="categoryTabs"></div><div class="search-wrap compact"><span>⌕</span><input id="partSearch" placeholder="Search parts…" /></div></div>
+            <div id="partList" class="part-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="how-it-works"><div><p class="eyebrow">HOW IT WORKS</p><h2>Stock first. Compatibility always.</h2></div><div class="steps"><div><b>01</b><span>Select a bike</span><p>The stock build is loaded automatically.</p></div><div><b>02</b><span>Swap parts</span><p>Only parts that match the current standard get an “OK” badge.</p></div><div><b>03</b><span>See the 3D build</span><p>The frame, fork, wheels, cockpit, drivetrain and brakes update live.</p></div></div></section>
+    </section>
+
+    <section id="partsView" class="view">
+      <div class="section-head parts-page-head"><div><p class="eyebrow">PARTS LIBRARY</p><h1>Find components</h1><p class="muted">Search across common MTB standards and brands, then select a part to inspect its fit notes.</p></div><div class="search-wrap"><span>⌕</span><input id="librarySearch" placeholder="Search forks, wheels, tires, drivetrains…" /></div></div>
+      <div id="libraryGrid" class="library-grid"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
